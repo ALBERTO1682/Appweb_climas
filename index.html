@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp - Clima en Tiempo Real</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="weather-clear">
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <span>WeatherApp</span>
+            </div>
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Buscar ciudad..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">Buscar</button>
+            </div>
+        </header>
+
+        <!-- Main Weather Display -->
+        <main class="main-content">
+            <!-- Current Weather Card -->
+            <section class="current-weather-card" id="currentWeather">
+                <div class="weather-main">
+                    <div class="weather-icon-container">
+                        <div class="weather-icon" id="weatherIcon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="weather-info">
+                        <h1 class="city-name" id="cityName">Busca una ciudad</h1>
+                        <p class="weather-description" id="weatherDescription">--</p>
+                        <div class="temperature-display">
+                            <span class="temperature" id="temperature">--</span>
+                            <span class="temperature-unit">°C</span>
+                        </div>
+                    </div>
+                    <button class="pin-btn" id="pinBtn" title="Anclar ubicación">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L12 22M12 2L8 6M12 2L16 6"/>
+                            <circle cx="12" cy="14" r="4"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Weather Details -->
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M2 12h20"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        <div class="detail-info">
+                            <span class="detail-label">Sensación</span>
+                            <span class="detail-value" id="feelsLike">--°C</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                        <div class="detail-info">
+                            <span class="detail-label">Humedad</span>
+                            <span class="detail-value" id="humidity">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                        </svg>
+                        <div class="detail-info">
+                            <span class="detail-label">Viento</span>
+                            <span class="detail-value" id="wind">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <div class="detail-info">
+                            <span class="detail-label">Presión</span>
+                            <span class="detail-value" id="pressure">-- hPa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Alert (subtle) -->
+                <div class="weather-alert hidden" id="weatherAlert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <span id="alertText">Sin alertas</span>
+                </div>
+            </section>
+
+            <!-- Pinned Locations -->
+            <section class="pinned-section">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Ubicaciones Ancladas
+                </h2>
+                <div class="pinned-locations" id="pinnedLocations">
+                    <div class="empty-pinned">
+                        <p>No hay ubicaciones ancladas</p>
+                        <span>Busca una ciudad y haz clic en el icono de ancla para guardarla</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Key Modal -->
+    <div class="modal hidden" id="apiModal">
+        <div class="modal-content">
+            <h3>Configurar API Key</h3>
+            <p>Ingresa tu API Key de OpenWeatherMap para continuar</p>
+            <input type="text" id="apiKeyInput" placeholder="Tu API Key de OpenWeather">
+            <div class="modal-actions">
+                <button id="saveApiKey" class="btn-primary">Guardar</button>
+            </div>
+            <a href="https://openweathermap.org/api" target="_blank" class="api-link">Obtener API Key gratis</a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
